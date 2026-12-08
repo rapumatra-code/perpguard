@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>PerpGuard — SOL long risk</title>
+<style>
+body{background:#0b1220;color:#e2e8f0;font-family:system-ui,sans-serif;margin:0;padding:32px}
+h1{font-size:30px;margin:0 0 4px} .sub{color:#94a3b8;margin-bottom:24px}
+.cards{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+.card{background:#111c30;border:1px solid #1e293b;border-radius:14px;padding:16px 20px;min-width:150px}
+.card b{font-size:24px;display:block} .card span{color:#94a3b8;font-size:13px}
+table{border-collapse:collapse;width:100%;margin:8px 0 28px;background:#111c30;border-radius:12px;overflow:hidden}
+th,td{padding:10px 14px;text-align:right} th{color:#94a3b8;font-weight:600}
+td:first-child,th:first-child{text-align:left} tr.liq td{color:#f87171}
+h2{font-size:20px;margin:24px 0 4px} .note{color:#94a3b8;font-size:14px;line-height:1.5}
+.health{color:#84cc16;font-weight:700;text-transform:uppercase}
+</style></head><body>
+<h1>PerpGuard — will this SOL long survive?</h1>
+<div class="sub">Demo position at recorded SOL price (2026-12-08) · 2026-12-08T11:46:01Z · isolated margin · read-only, no wallet, no signing</div>
+<div class="cards">
+<div class="card"><b>$5,000.00</b><span>notional (5x on $1,000.00)</span></div>
+<div class="card"><b>$47.70</b><span>liquidation price</span></div>
+<div class="card"><b>19.6%</b><span>adverse move to liquidation</span></div>
+<div class="card"><b class="health">watch</b><span>position health</span></div>
+<div class="card"><b>$0.00</b><span>unrealised PnL at mark $59.33</span></div>
+<div class="card"><b>$10.50</b><span>funding cost / 7 days at current rate</span></div>
+</div>
+<p class="note">Entry $59.33 · mark $59.33 ·
+maintenance margin 0.50% of notional ·
+margin ratio 20.0% · equity $1,000.00.
+To keep liquidation at least 20% away from entry, leverage must be at most
+<b>4.90x</b>; surviving a further 20% adverse
+move from here needs <b>$20.00</b> extra margin.</p>
+<h2>Stress test — what each move does to you</h2>
+<table><tr><th>Move</th><th>Price</th><th>PnL</th><th>Equity</th><th>ROE</th><th>Status</th></tr>
+<tr class='liq'><td>-30%</td><td>$41.53</td><td>-$1,500.00</td><td>$0.00</td><td>-150.0%</td><td>LIQUIDATED</td></tr><tr class='liq'><td>-20%</td><td>$47.46</td><td>-$1,000.00</td><td>$0.00</td><td>-100.0%</td><td>LIQUIDATED</td></tr><tr class=''><td>-10%</td><td>$53.40</td><td>-$500.00</td><td>$500.00</td><td>-50.0%</td><td>alive</td></tr><tr class=''><td>-5%</td><td>$56.36</td><td>-$250.00</td><td>$750.00</td><td>-25.0%</td><td>alive</td></tr><tr class=''><td>+0%</td><td>$59.33</td><td>$0.00</td><td>$1,000.00</td><td>0.0%</td><td>alive</td></tr><tr class=''><td>+5%</td><td>$62.30</td><td>$250.00</td><td>$1,250.00</td><td>25.0%</td><td>alive</td></tr><tr class=''><td>+10%</td><td>$65.26</td><td>$500.00</td><td>$1,500.00</td><td>50.0%</td><td>alive</td></tr><tr class=''><td>+20%</td><td>$71.20</td><td>$1,000.00</td><td>$2,000.00</td><td>100.0%</td><td>alive</td></tr><tr class=''><td>+30%</td><td>$77.13</td><td>$1,500.00</td><td>$2,500.00</td><td>150.0%</td><td>alive</td></tr></table>
+<h2>Funding — the rent on this position</h2>
+<table><tr><th>Scenario</th><th>Rate / 8h</th><th>Cost 24h</th><th>Cost 7d</th><th>7d as % of margin</th></tr>
+<tr><td>rate halves</td><td>0.005%</td><td>$0.75</td><td>$5.25</td><td>0.5%</td></tr><tr><td>rate persists</td><td>0.010%</td><td>$1.50</td><td>$10.50</td><td>1.1%</td></tr><tr><td>rate flips sign</td><td>-0.010%</td><td>-$1.50</td><td>-$10.50</td><td>-1.1%</td></tr><tr><td>rate spikes x3</td><td>0.030%</td><td>$4.50</td><td>$31.50</td><td>3.1%</td></tr></table>
+<h2>Prediction-market hedge</h2>
+<p class="note">Binary market at 0.32 implies
+32%; your fair probability
+40% is an edge of +8pp.
+Capped-Kelly stake <b>$294.12</b> buys 919.1 shares:
+pays $919.12 if the bad outcome happens
+(profit $625.00, covering 63%
+of margin), loses at most $294.12 if it does not.
+Verdict: capped-Kelly hedge sized; max loss is the stake.</p>
+<p class="note">PerpGuard is a planning tool, not financial advice. Liquidation
+maths assumes isolated margin and the stated maintenance rate; venue rules
+(oracle, partial liquidation, fees) differ — check your venue before trading.</p>
+</body></html>
