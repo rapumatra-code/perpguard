@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PerpGuard — Pitch Deck v2 (two modules)</title>
+<style>
+  body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f1420;color:#e8ecf4;margin:0;padding:20px 16px;line-height:1.6}
+  .wrap{max-width:720px;margin:0 auto}
+  .slide{background:#182035;border:1px solid #263252;border-radius:14px;padding:22px 20px;margin:18px 0}
+  .kicker{color:#7fd1ff;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+  h1{font-size:30px;margin:6px 0 4px;line-height:1.2}
+  h2{font-size:21px;margin:4px 0 10px;line-height:1.3}
+  .sub{color:#9fb0c9;font-size:14.5px}
+  .big{font-size:17px}
+  ul{margin:8px 0;padding-left:20px}
+  li{margin:7px 0}
+  .nums{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+  .num{background:#101a2e;border:1px solid #263252;border-radius:10px;padding:10px 12px;flex:1 1 140px}
+  .num b{display:block;font-size:19px;color:#ffd166}
+  .num span{font-size:12.5px;color:#9fb0c9}
+  .red{color:#ff8f8f;font-weight:700}.yel{color:#ffd166;font-weight:700}.grn{color:#8be89b;font-weight:700}
+  .foot{color:#7c8dab;font-size:12.5px;margin-top:14px;border-top:1px solid #22304f;padding-top:10px}
+  a{color:#7fd1ff;word-break:break-all}
+  .tag{display:inline-block;background:#263252;border-radius:999px;padding:3px 10px;font-size:12.5px;margin:2px 2px 2px 0}
+  @media print{body{background:#fff;color:#111}.slide{border-color:#ccc;background:#fff}.num{background:#f4f6fa}}
+</style></head><body><div class="wrap">
+
+<div class="slide">
+  <div class="kicker">Build Station · Winter Challenge · Superteam Vietnam</div>
+  <h1>PerpGuard</h1>
+  <p class="big"><b>Know before you sign.</b> A read-only risk terminal for Solana perpetuals — it answers one question before a trader signs anything: <b>will this position survive?</b></p>
+  <p class="sub">Rama Putra (gold-crowded-18), solo builder, Indonesia · Developer Tooling track · Deck v2, 17 December 2026</p>
+  <p><span class="tag">Module 1 · Perp Risk</span><span class="tag">Module 2 · Wallet Protector</span><span class="tag">Read-only · no wallet · no signing</span></p>
+  <p class="sub">Live demo: <a href="https://muse.ai/s/perpguard-xlw79xo7h1xqxcxb/1xnPDUF5uthVZ5H-3oQthSEmZNXHYz3U39hyIltKsMw">muse.ai/s/perpguard</a> · Repo: <a href="https://github.com/rapumatra-code/perpguard">github.com/rapumatra-code/perpguard</a> (MIT)</p>
+</div>
+
+<div class="slide">
+  <div class="kicker">1 · The problem</div>
+  <h2>Perps are easy to open and brutal to size</h2>
+  <ul>
+    <li>Most retail traders pick leverage by feel and discover their liquidation price <i>from the liquidation itself</i>.</li>
+    <li>Funding rent quietly eats the position while they wait.</li>
+    <li>And the second danger is the signature itself: one unlimited approval or a seed phrase pasted into the wrong box can drain a wallet faster than any market move.</li>
+  </ul>
+  <p>The numbers that matter are all computable <b>before</b> signing. Traders just have no tool that puts them in one place, in plain language, on a phone-sized screen.</p>
+  <p class="sub">Origin: forex margin traders manage stop-out levels every day in the world's largest-volume market. PerpGuard applies that stop-out discipline to Solana perps, where liquidations move even faster.</p>
+</div>
+
+<div class="slide">
+  <div class="kicker">2 · Module 1 — Perp Risk</div>
+  <h2>The liquidation math, solved — not guessed</h2>
+  <ul>
+    <li><b>Exact liquidation price</b> + adverse move % + plain-language health band</li>
+    <li><b>Maximum leverage</b> that keeps liquidation at least 20% away</li>
+    <li><b>Stress table</b> −30%…+30%: price, PnL, equity, ROE, liquidation row</li>
+    <li><b>Funding cost</b> 24h / 7d under four scenarios (halve, persist, flip, spike ×3)</li>
+    <li><b>Prediction-market hedge planner</b>: implied probability, edge, capped-Kelly stake</li>
+  </ul>
+  <div class="nums">
+    <div class="num"><b>SOL $59.33</b><span>demo price</span></div>
+    <div class="num"><b>$1,000 · 5x long</b><span>demo position</span></div>
+    <div class="num"><b>$47.70</b><span>liquidation price</span></div>
+    <div class="num"><b>19.6%</b><span>adverse move to liquidation</span></div>
+    <div class="num"><b>4.90x</b><span>leverage cap for a 20% buffer</span></div>
+    <div class="num"><b>+$20.00</b><span>extra margin to survive a further −20%</span></div>
+    <div class="num"><b>$1.50 / $10.50</b><span>funding cost 24h / 7d</span></div>
+    <div class="num"><b>$53.57</b><span>hedge stake (capped Kelly)</span></div>
+  </div>
+  <p>PerpGuard plans and warns; your venue executes.</p>
+</div>
+
+<div class="slide">
+  <div class="kicker">3 · Module 2 — Wallet Protector</div>
+  <h2>Read the signature before you make it</h2>
+  <p><b>Signature Shield</b> translates a transaction into a plain verdict:</p>
+  <ul>
+    <li><span class="red">RED</span> — unlimited approval, set-authority, or permit signatures</li>
+    <li><span class="yel">YELLOW</span> — capped approval, new counterparty, promise mismatch, account closure</li>
+    <li><span class="grn">GREEN</span> — a clean transfer that matches what was promised</li>
+  </ul>
+  <p><b>Seed Phrase Guard</b> catches accidental seed-phrase exposure before it is sent anywhere:</p>
+  <ul>
+    <li>Full BIP39 wordlist (2,048 words) checked <b>client-side only</b></li>
+    <li>Typed text is never stored, never transmitted, and auto-clears</li>
+    <li>Read-only by design: PerpGuard never holds keys, never signs, never moves tokens</li>
+  </ul>
+</div>
+
+<div class="slide">
+  <div class="kicker">4 · How it is built</div>
+  <h2>Zero dependencies. Works offline. Honest about its limits.</h2>
+  <ul>
+    <li>Python standard library only — no packages to trust, nothing to install</li>
+    <li><b>27 unit tests</b> on the risk engine; detector tests cover the RED/YELLOW/GREEN rules and the seed-phrase guard</li>
+    <li>Outputs: self-contained HTML dashboard, risk plan, evidence JSON</li>
+    <li>Planning tool with stated assumptions — not financial advice; disclaimer in the repo</li>
+  </ul>
+  <p class="sub">Built by a solo founder directing an AI agent: product decisions, module scope, and the two-module direction are the founder's; implementation is AI-assisted and test-verified.</p>
+</div>
+
+<div class="slide">
+  <div class="kicker">5 · Status &amp; traction — stated plainly</div>
+  <h2>Shipped, submitted, pre-distribution</h2>
+  <ul>
+    <li>Submitted to the Solana Perps &amp; Prediction Markets hackathon (US$50,000 pool), December 2026 — result pending</li>
+    <li>Registered for the Build Station Winter Challenge (Developer Tooling track)</li>
+    <li>Live two-module demo, open source (MIT)</li>
+    <li><b>No live users yet.</b> This stage is positioning and validation before distribution — that is exactly what this review is for</li>
+  </ul>
+</div>
+
+<div class="slide">
+  <div class="kicker">6 · What I want reviewed</div>
+  <h2>Three questions for the mentors</h2>
+  <ul>
+    <li><b>Monetization:</b> freemium terminal, per-venue API, or a public good funded by grants — which path runs first for a free, open-source planning tool?</li>
+    <li><b>Positioning:</b> a trader safety tool, or infrastructure venues embed before the order signature?</li>
+    <li><b>Distribution:</b> where do Solana perp traders actually find a tool like this?</li>
+  </ul>
+  <p>Roadmap candidates: venue presets, liquidation-distance alerts, portfolio mode.</p>
+  <p class="foot">PerpGuard — read-only risk terminal for Solana perpetuals · <a href="https://github.com/rapumatra-code/perpguard">github.com/rapumatra-code/perpguard</a> · Live demo: <a href="https://muse.ai/s/perpguard-xlw79xo7h1xqxcxb/1xnPDUF5uthVZ5H-3oQthSEmZNXHYz3U39hyIltKsMw">muse.ai/s/perpguard</a> · Rama Putra (gold-crowded-18), X @ram_put · Deck v2 replaces the 16 December one-module deck.</p>
+</div>
+
+</div></body></html>
